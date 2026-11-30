@@ -21,5 +21,10 @@
     <include file="db/changelog/015-add-data-aquisicao-to-imoveis.sql" relativeToChangelogFile="false"/>
     <include file="db/changelog/016-create-table-codigos-redefinicao-senha.sql" relativeToChangelogFile="false"/>
     <include file="db/changelog/017-create-table-notificacoes-enviadas.sql" relativeToChangelogFile="false"/>
+    <include file="db/changelog/018-create-table-planos-assinatura.sql" relativeToChangelogFile="false"/>
+    <include file="db/changelog/019-create-table-assinaturas.sql" relativeToChangelogFile="false"/>
+    <include file="db/changelog/020-create-table-checkouts-assinatura.sql" relativeToChangelogFile="false"/>
+    <include file="db/changelog/021-create-table-pagamentos-assinatura.sql" relativeToChangelogFile="false"/>
+    <include file="db/changelog/022-create-table-eventos-pagamento.sql" relativeToChangelogFile="false"/>
 
 </databaseChangeLog>

@@ -40,6 +40,13 @@ services:
       MAIL_PASSWORD: "${MAIL_PASSWORD:-fieyuwguneyzhpra}"
       MAIL_FROM: "${MAIL_FROM:-Gestão Seu Patrimônio <gestaoseupatrimonio@gmail.com>}"
       CORS_ALLOWED_ORIGINS: "http://localhost:3000,https://gestao-patrimonio-frontend.vercel.app,https://www.gestaoseupatrimonio.com.br,https://gestaoseupatrimonio.com.br"
+      # Assinaturas (Asaas). Valores no .env do servidor - nunca no repositorio.
+      ASAAS_URL_BASE: ${ASAAS_URL_BASE:-https://api-sandbox.asaas.com/v3}
+      ASAAS_API_KEY: ${ASAAS_API_KEY:-}
+      ASAAS_WEBHOOK_TOKEN: ${ASAAS_WEBHOOK_TOKEN:-}
+      ASAAS_URL_SUCESSO: ${ASAAS_URL_SUCESSO:-https://www.gestaoseupatrimonio.com.br/assinatura/sucesso}
+      ASAAS_URL_CANCELAMENTO: ${ASAAS_URL_CANCELAMENTO:-https://www.gestaoseupatrimonio.com.br/assinatura/cancelada}
+      ASAAS_URL_EXPIRACAO: ${ASAAS_URL_EXPIRACAO:-https://www.gestaoseupatrimonio.com.br/assinatura/expirada}
 
     ports:
       - "127.0.0.1:8080:8080"

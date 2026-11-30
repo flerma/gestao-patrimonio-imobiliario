@@ -11,4 +11,6 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, UUID> {
     List<ImovelEntity> findAllByUsuarioId(UUID usuarioId);
 
     Optional<ImovelEntity> findByIdAndUsuarioId(UUID id, UUID usuarioId);
+
+    long countByUsuarioId(UUID usuarioId);
 }

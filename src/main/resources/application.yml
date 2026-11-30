@@ -37,6 +37,30 @@ integracao:
   expo:
     push-url: https://exp.host/--/api/v2/push/send
     access-token: ${EXPO_ACCESS_TOKEN:}
+  # Plataforma de pagamento das assinaturas. Padrao = Sandbox (sem cobrancas reais).
+  # A URL de producao (https://api.asaas.com/v3) so e aceita com o perfil "prod".
+  # Sem ASAAS_API_KEY a contratacao responde 503; sem ASAAS_WEBHOOK_TOKEN todo
+  # webhook e recusado (401). O token do webhook deve ser diferente da chave da API.
+  asaas:
+    url-base: ${ASAAS_URL_BASE:https://api-sandbox.asaas.com/v3}
+    chave-api: ${ASAAS_API_KEY:}
+    token-webhook: ${ASAAS_WEBHOOK_TOKEN:}
+    url-sucesso: ${ASAAS_URL_SUCESSO:http://localhost:3000/assinatura/sucesso}
+    url-cancelamento: ${ASAAS_URL_CANCELAMENTO:http://localhost:3000/assinatura/cancelada}
+    url-expiracao: ${ASAAS_URL_EXPIRACAO:http://localhost:3000/assinatura/expirada}
+
+# Regras das assinaturas (controle de acesso feito pelo backend).
+assinatura:
+  # Dias de acesso mantidos apos o vencimento de uma mensalidade nao paga.
+  dias-tolerancia: ${ASSINATURA_DIAS_TOLERANCIA:5}
+  # Validade do link de checkout (Asaas: 10 a 1440 minutos).
+  minutos-expiracao-checkout: 60
+  # Tentativas automaticas de processar um webhook antes de exigir analise manual.
+  max-tentativas-evento: 10
+  # Reprocessamento de webhooks pendentes/fora de ordem.
+  reprocessamento-intervalo-ms: 300000
+  # Expira checkouts vencidos e encerra assinaturas sem periodo vigente (de hora em hora).
+  manutencao-cron: "0 15 * * * *"
 
 # Resumo diário de alertas por push (só dispara com a aplicação no ar).
 notificacao:
